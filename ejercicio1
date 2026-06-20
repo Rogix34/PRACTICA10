@@ -1,0 +1,70 @@
+import Foundation
+
+// Lee un número desde la consola validando que sea un Double
+func leerNumero(mensaje: String) -> Double {
+    while true {
+        print(mensaje, terminator: " ")
+        if let entrada = readLine(), let numero = Double(entrada) {
+            return numero
+        } else {
+            print("Error: ingrese un número válido.")
+        }
+    }
+}
+
+// Muestra el menú y valida la opción elegida (1 al 6)
+func leerOpcion() -> Int {
+    while true {
+        print("\n--- Calculadora Swift ---")
+        print("1. Suma")
+        print("2. Resta")
+        print("3. Multiplicación")
+        print("4. División")
+        print("5. Potencia")
+        print("6. Raíz cuadrada")
+        print("Opción:", terminator: " ")
+        if let entrada = readLine(),
+           let opcion = Int(entrada),
+           (1...6).contains(opcion) {
+            return opcion
+        } else {
+            print("Opción inválida. Intente nuevamente.")
+        }
+    }
+}
+
+let opcion = leerOpcion()
+var resultado: Double = 0
+
+if opcion == 6 {
+    let num1 = leerNumero(mensaje: "Ingrese el número:")
+    if num1 < 0 {
+        print("Error: no existe raíz cuadrada de un número negativo.")
+    } else {
+        resultado = sqrt(num1)
+        print("Resultado: \(resultado)")
+    }
+} else {
+    let num1 = leerNumero(mensaje: "Ingrese el primer número:")
+    let num2 = leerNumero(mensaje: "Ingrese el segundo número:")
+    var error = false
+
+    switch opcion {
+    case 1: resultado = num1 + num2
+    case 2: resultado = num1 - num2
+    case 3: resultado = num1 * num2
+    case 4:
+        if num2 == 0 {
+            print("Error: no se puede dividir entre cero.")
+            error = true
+        } else {
+            resultado = num1 / num2
+        }
+    case 5: resultado = pow(num1, num2)
+    default: break
+    }
+
+    if !error {
+        print("Resultado: \(resultado)")
+    }
+}
