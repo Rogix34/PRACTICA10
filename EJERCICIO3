@@ -1,0 +1,56 @@
+import SwiftUI
+
+struct CalculadoraView: View {
+    @State private var num1: String = ""
+    @State private var num2: String = ""
+    @State private var resultado: String = "Resultado: --"
+
+    private var n1: Double { Double(num1) ?? 0 }
+    private var n2: Double { Double(num2) ?? 0 }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("Calculadora Swift")
+                .font(.title).bold()
+
+            TextField("Primer número", text: $num1)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Segundo número", text: $num2)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            LazyVGrid(columns: [
+                GridItem(.flexible()), GridItem(.flexible())
+            ], spacing: 12) {
+                Button("Sumar") { resultado = "Resultado: \(n1 + n2)" }
+                Button("Restar") { resultado = "Resultado: \(n1 - n2)" }
+                Button("Multiplicar") { resultado = "Resultado: \(n1 * n2)" }
+                Button("Dividir") {
+                    resultado = n2 == 0
+                        ? "Error: división entre cero"
+                        : "Resultado: \(n1 / n2)"
+                }
+                Button("Potencia") { resultado = "Resultado: \(pow(n1, n2))" }
+                Button("Raíz cuadrada") {
+                    resultado = n1 < 0
+                        ? "Error: número negativo"
+                        : "Resultado: \(sqrt(n1))"
+                }
+            }
+            .buttonStyle(.borderedProminent)
+
+            Text(resultado)
+                .font(.headline)
+                .padding()
+        }
+        .padding()
+    }
+}
+
+struct CalculadoraView_Previews: PreviewProvider {
+    static var previews: some View {
+        CalculadoraView()
+    }
+}
